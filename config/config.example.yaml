@@ -1,0 +1,66 @@
+# RealSense-Hue Configuration Example
+# Copy this to config.yaml and customize
+
+camera:
+  width: 640
+  height: 480
+  fps: 30
+
+hue:
+  entertainment_area_id: 0  # Which entertainment area to use
+  light_names:
+    0: Desk
+    1: Bed
+    2: Ceiling
+    3: Strip
+
+tracking:
+  mode: hand  # Options: hand, zone, dual_point
+
+  hand:
+    track_both_hands: true  # Always track both hands
+    active_hand: primary    # Options: left, right, primary, both
+    min_detection_confidence: 0.5
+    min_tracking_confidence: 0.5
+
+  smoothing:
+    enabled: true
+    method: rolling_average  # Options: rolling_average, exponential
+    window_frames: 5  # Smoothing window size
+
+mapping:
+  # Define which spatial dimension maps to which color dimension
+  # Options: x, y, depth, openness → hue, saturation, brightness
+  spatial_to_color:
+    x: hue              # Left-right movement changes color
+    y: saturation       # Up-down movement changes saturation
+    depth: brightness   # Closer-farther changes brightness
+    # openness: null    # Not mapped, but available
+
+  # Normalization ranges for spatial dimensions
+  spatial_ranges:
+    x: [0, 640]         # Pixel range
+    y: [0, 480]         # Pixel range
+    depth: [0.3, 2.0]   # Meters (clamps outside this range)
+    openness: [0.0, 1.0]  # Already normalized
+
+  # Color output ranges
+  color_ranges:
+    hue: [0.0, 1.0]
+    saturation: [0.0, 1.0]
+    brightness: [0.1, 1.0]  # Min 0.1 to keep lights visible
+
+visualization:
+  enabled: true
+  show_camera_feed: true
+  show_hand_skeleton: true
+  show_color_swatch: true
+  show_latency_metrics: true
+  show_fps: true
+  window_size: [1280, 720]
+
+performance:
+  log_latency: true
+  target_latency_ms: 50
+  log_to_file: false
+  log_file: logs/latency.csv
